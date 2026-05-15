@@ -97,12 +97,13 @@ async function startServer() {
     });
     app.use(vite.middlewares);
   } else {
-    // Sabse pehle static files set karo
-    app.use(express.static(process.cwd()));
+    // Serve static files from the 'dist' directory created by Vite build
+    const distPath = path.join(process.cwd(), 'dist');
+    app.use(express.static(distPath));
 
-    // Ye Ensure karega ki index.html hamesha load ho
+    // Handle SPA routing: serve index.html for all non-API requests
     app.get('*', (req, res) => {
-      res.sendFile(path.join(process.cwd(), 'index.html'));
+      res.sendFile(path.join(distPath, 'index.html'));
     });
   }
 
